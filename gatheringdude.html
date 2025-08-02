@@ -19,7 +19,6 @@
             transform: translateX(-50%);
             z-index: 100;
         }
-        /* Custom hover effect to match original site */
         .btn-hover-effect:hover {
             filter: brightness(1.15);
         }
@@ -29,7 +28,6 @@
             right: 1rem;
             z-index: 50;
         }
-        /* On screens larger than 1024px, the chat toggle button is not needed */
         @media (min-width: 1024px) {
             .chat-toggle-btn {
                 display: none;
@@ -39,26 +37,20 @@
 </head>
 <body class="bg-[#0f172a] text-white min-h-screen flex flex-col items-center justify-center p-4">
 
-    <!-- Main Container -->
     <div class="w-full max-w-6xl bg-[#1e293b] rounded-2xl shadow-xl p-6 md:p-8 space-y-6">
 
-        <!-- Header -->
         <header class="text-center space-y-2 mb-8">
             <h1 class="text-4xl md:text-5xl font-extrabold text-[#06b6d4]">Gathering.Dude</h1>
             <p class="text-lg md:text-xl text-slate-300">Start a random video chat!</p>
         </header>
 
-        <!-- Main Content Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Video Grids -->
             <div class="col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Local Video -->
                 <div class="relative w-full aspect-video bg-[#334155] rounded-xl overflow-hidden shadow-inner">
                     <video id="local-video" class="w-full h-full object-cover" autoplay muted playsinline></video>
                     <div class="absolute bottom-2 left-2 px-3 py-1 bg-black/50 text-white text-xs font-semibold rounded-full">
                         You
                     </div>
-                    <!-- Overlay for Permission Denied or Loading -->
                     <div id="permission-overlay" class="absolute inset-0 bg-black/70 flex flex-col items-center justify-center space-y-4 p-4 text-center">
                         <p id="overlay-text" class="text-lg font-semibold">Loading...</p>
                         <p id="overlay-subtext" class="text-sm text-slate-400">Please click Start to begin the video chat.</p>
@@ -67,7 +59,6 @@
                         </button>
                     </div>
                 </div>
-                <!-- Remote Video -->
                 <div class="relative w-full aspect-video bg-[#334155] rounded-xl overflow-hidden shadow-inner">
                     <video id="remote-video" class="w-full h-full object-cover" autoplay playsinline></video>
                     <div class="absolute bottom-2 left-2 px-3 py-1 bg-black/50 text-white text-xs font-semibold rounded-full">
@@ -76,11 +67,9 @@
                 </div>
             </div>
 
-            <!-- Chat Section: Now visible by default and will be hidden on mobile by the toggle button -->
             <div id="chat-section" class="flex flex-col h-[50vh] lg:h-full bg-[#334155] rounded-xl shadow-lg p-4">
                 <h3 class="text-lg font-bold mb-2">Chat</h3>
                 <div id="messages" class="flex-grow overflow-y-auto space-y-2 p-2 bg-[#1e293b] rounded-lg">
-                    <!-- Chat messages will appear here -->
                 </div>
                 <div class="mt-4 flex space-x-2">
                     <input type="text" id="chat-input" placeholder="Type a message..." class="flex-grow p-2 bg-[#1e293b] border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#06b6d4]">
@@ -91,7 +80,6 @@
             </div>
         </div>
 
-        <!-- Controls Section -->
         <div class="bg-[#334155] rounded-xl p-4 md:p-6 shadow-lg space-y-4 mt-6">
             <div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-4">
                 <div class="flex-grow w-full">
@@ -104,7 +92,6 @@
             </div>
 
             <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
-                <!-- New toggle buttons -->
                 <button id="toggle-mic-btn" class="w-full md:w-auto px-6 py-3 bg-gradient-to-br from-[#06b6d4] to-[#38bdf8] text-white font-bold rounded-lg shadow-md transition-all btn-hover-effect flex items-center justify-center space-x-2">
                     <svg id="mic-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
                     <span id="mic-text">Mute</span>
@@ -113,7 +100,6 @@
                     <svg id="camera-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
                     <span id="camera-text">Turn Off Video</span>
                 </button>
-                <!-- End new toggle buttons -->
                 <button id="get-id-btn" class="w-full md:w-auto px-6 py-3 bg-gradient-to-br from-[#6366f1] to-[#818cf8] text-white font-bold rounded-lg shadow-md transition-all btn-hover-effect">
                     Show My ID
                 </button>
@@ -126,16 +112,13 @@
             </div>
         </div>
         
-        <!-- AdSense: Banner Ad Placeholder -->
         <div class="my-6 text-center">
             <p class="text-slate-400 text-sm">AdSense Ad Space</p>
-            <!-- Add your AdSense banner ad code here -->
             <div class="w-full h-24 bg-[#334155] rounded-xl flex items-center justify-center text-slate-500">
                 Banner Ad
             </div>
         </div>
 
-        <!-- Donations Section -->
         <div class="bg-[#334155] rounded-xl p-4 md:p-6 shadow-lg space-y-4 text-center">
             <p class="text-slate-300 font-medium">If you find this useful, consider supporting the project!</p>
             <a href="https://www.buymeacoffee.com/Gatheringdude" target="_blank" class="inline-block px-6 py-3 bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-900 font-bold rounded-lg shadow-md transition-all btn-hover-effect">
@@ -145,25 +128,20 @@
 
     </div>
 
-    <!-- Mobile Chat Toggle Button -->
     <button id="chat-toggle-btn" class="chat-toggle-btn p-3 bg-gradient-to-br from-[#6366f1] to-[#818cf8] text-white font-bold rounded-full shadow-lg transition-all btn-hover-effect">
-        <!-- SVG for chat icon -->
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-text"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="13" x2="17" y1="10" y2="10"/><line x1="7" x2="11" y1="10" y2="10"/></svg>
     </button>
 
 
-    <!-- Message Box -->
     <div id="message-box" class="message-box bg-[#334155] text-white p-3 rounded-lg shadow-xl hidden">
         <p id="message-text" class="text-sm"></p>
     </div>
 
-    <!-- Consolidated JavaScript -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, collection, query, getDocs, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // DOM elements
         const localVideo = document.getElementById('local-video');
         const remoteVideo = document.getElementById('remote-video');
         const peerIdInput = document.getElementById('peer-id-input');
@@ -178,7 +156,6 @@
         const overlayText = document.getElementById('overlay-text');
         const overlaySubtext = document.getElementById('overlay-subtext');
 
-        // New DOM elements for mic and camera controls
         const toggleMicBtn = document.getElementById('toggle-mic-btn');
         const toggleCameraBtn = document.getElementById('toggle-camera-btn');
         const micIcon = document.getElementById('mic-icon');
@@ -187,23 +164,20 @@
         const cameraText = document.getElementById('camera-text');
 
 
-        // Chat elements
         const messagesContainer = document.getElementById('messages');
         const chatInput = document.getElementById('chat-input');
         const sendBtn = document.getElementById('send-btn');
         const chatSection = document.getElementById('chat-section');
         const chatToggleButton = document.getElementById('chat-toggle-btn');
 
-        // Firebase and PeerJS variables
         let app, db, auth;
         let userId = null;
         let peer, localStream, currentCall, currentDataConnection, userDocRef;
         let isConnecting = false;
         let reconnectAttempt = 0;
         const maxReconnectAttempts = 10;
-        const baseReconnectDelay = 1000; // 1 second
+        const baseReconnectDelay = 1000;
 
-        // --- Utility function for showing temporary messages ---
         const showMessage = (msg, duration = 3000) => {
             messageText.textContent = msg;
             messageBox.classList.remove('hidden');
@@ -212,9 +186,6 @@
             }, duration);
         };
 
-        // --- Core Application Logic ---
-
-        // Function to find an available user in Firestore and connect
         const findAndConnectToRandomUser = async () => {
             if (isConnecting || !db || !auth.currentUser) return;
             isConnecting = true;
@@ -223,7 +194,6 @@
             const usersCollection = collection(db, `artifacts/${appId}/public/data/users`);
 
             try {
-                // Query for available users, excluding myself
                 const q = query(usersCollection);
                 const querySnapshot = await getDocs(q);
                 
@@ -235,14 +205,11 @@
                 });
 
                 if (availableUsers.length > 0) {
-                    // Pick a random user from the list
                     const randomIndex = Math.floor(Math.random() * availableUsers.length);
                     const remotePeerId = availableUsers[randomIndex];
                     
-                    // Disconnect any existing calls
                     disconnect();
                     
-                    // Establish a new connection
                     const call = peer.call(remotePeerId, localStream);
                     currentCall = call;
                     call.on('stream', (remoteStream) => {
@@ -255,7 +222,6 @@
                     conn.on('open', () => { showMessage('Chat connection established!'); });
                     conn.on('data', (data) => { appendMessage('Partner', data); });
                     
-                    // Mark myself as busy
                     if (userDocRef) await updateDoc(userDocRef, { status: 'busy' });
                     
                 } else {
@@ -270,9 +236,7 @@
             }
         };
 
-        // Function to handle media permissions
         const requestMedia = () => {
-            // Hide the start button and show a loading message
             startPermissionBtn.classList.add('hidden');
             overlayText.textContent = 'Loading...';
             overlaySubtext.textContent = 'Waiting for camera and microphone access.';
@@ -282,7 +246,6 @@
                     localStream = stream;
                     localVideo.srcObject = localStream;
                     permissionOverlay.classList.add('hidden');
-                    // Set up initial state for buttons
                     const audioTrack = localStream.getAudioTracks()[0];
                     if (audioTrack) {
                         audioTrack.enabled = true;
@@ -310,7 +273,6 @@
                 });
         };
         
-        // Disconnect function
         const disconnect = async () => {
             if (currentCall) {
                 currentCall.close();
@@ -324,11 +286,9 @@
             messagesContainer.innerHTML = '';
             showMessage('Disconnected.');
 
-            // Mark user as available again
             if (userDocRef) await updateDoc(userDocRef, { status: 'available' });
         };
         
-        // Reconnect function with exponential backoff
         const reconnect = () => {
             if (reconnectAttempt < maxReconnectAttempts) {
                 const delay = baseReconnectDelay * Math.pow(2, reconnectAttempt);
@@ -344,7 +304,6 @@
             }
         };
 
-        // Function to handle the initial setup and random connection
         const startApplication = async () => {
             const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
             const usersCollection = collection(db, `artifacts/${appId}/public/data/users`);
@@ -354,39 +313,32 @@
                 return;
             }
 
-            // Create a new PeerJS instance
             if (peer) { peer.destroy(); }
             peer = new Peer(userId);
 
-            // Set up PeerJS event handlers
             peer.on('open', async (id) => {
-                reconnectAttempt = 0; // Reset reconnection attempts on successful open
+                reconnectAttempt = 0;
                 console.log(`Peer ID is: ${id}`);
                 showMessage(`Connected to PeerJS. Your ID is: ${id}`);
-                // Add this user to the available users list in Firestore
                 userDocRef = doc(usersCollection, userId);
                 await setDoc(userDocRef, { peerId: id, status: 'available', timestamp: Date.now() });
 
-                // Try to find a random user to connect to
                 await findAndConnectToRandomUser();
             });
 
             peer.on('call', async (call) => {
-                // If a new call comes in while we're on a call, reject it
                 if (currentCall) {
                     call.close();
                     return;
                 }
 
                 currentCall = call;
-                // If we have a local stream, answer the call
                 if (localStream) {
                     call.answer(localStream);
                     call.on('stream', (remoteStream) => {
                         remoteVideo.srcObject = remoteStream;
                         showMessage('Incoming call answered!');
                     });
-                    // Mark myself as busy in Firestore
                     if (userDocRef) await updateDoc(userDocRef, { status: 'busy' });
                 } else {
                     call.close();
@@ -409,7 +361,6 @@
 
             peer.on('close', async () => {
                 console.log("Connection to PeerJS server closed.");
-                // Remove the user from Firestore when the connection closes
                 if (userDocRef) {
                     await deleteDoc(userDocRef);
                 }
@@ -417,7 +368,6 @@
             
             peer.on('error', (err) => {
                 console.error("PeerJS Error:", err);
-                // Handle potential errors like "Peer ID is already in use"
                 if (err.type === 'peer-unavailable') {
                     showMessage('That Peer ID is not available.');
                 } else if (err.type === 'invalid-id') {
@@ -431,7 +381,6 @@
             });
         };
 
-        // --- UI Event Listeners ---
         const appendMessage = (sender, text) => {
             const messageEl = document.createElement('div');
             messageEl.classList.add('bg-slate-700', 'p-2', 'rounded-lg', 'break-words');
@@ -458,7 +407,6 @@
         });
         sendBtn.addEventListener('click', sendMessage);
 
-        // Toggle mic button functionality
         toggleMicBtn.addEventListener('click', () => {
             if (localStream) {
                 const audioTrack = localStream.getAudioTracks()[0];
@@ -469,7 +417,7 @@
                         micText.textContent = "Mute";
                         showMessage('Microphone On');
                     } else {
-                        micIcon.innerHTML = `<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0"/><line x1="12" x2="12" y1="19" y2="22"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/>`; // Mic Off icon
+                        micIcon.innerHTML = `<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0"/><line x1="12" x2="12" y1="19" y2="22"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/>`;
                         micText.textContent = "Unmute";
                         showMessage('Microphone Off');
                     }
@@ -479,7 +427,6 @@
             }
         });
 
-        // Toggle camera button functionality
         toggleCameraBtn.addEventListener('click', () => {
             if (localStream) {
                 const videoTrack = localStream.getVideoTracks()[0];
@@ -490,7 +437,7 @@
                         cameraText.textContent = "Turn Off Video";
                         showMessage('Camera On');
                     } else {
-                        cameraIcon.innerHTML = `<line x1="2" x2="22" y1="2" y2="22"/><path d="m22 8-6 4 6 4V8z"/><path d="M10 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10"/><path d="M14.5 13.5 10 18"/>`; // Camera Off icon
+                        cameraIcon.innerHTML = `<line x1="2" x2="22" y1="2" y2="22"/><path d="m22 8-6 4 6 4V8z"/><path d="M10 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10"/><path d="M14.5 13.5 10 18"/>`;
                         cameraText.textContent = "Turn On Video";
                         showMessage('Camera Off');
                     }
@@ -500,14 +447,12 @@
             }
         });
 
-        // Start/Retry media permission button
         startPermissionBtn.addEventListener('click', requestMedia);
 
-        // Connect manually button
         connectManualBtn.addEventListener('click', () => {
             const remotePeerId = peerIdInput.value;
             if (remotePeerId && localStream && peer) {
-                disconnect(); // Disconnect from any current call
+                disconnect();
                 const call = peer.call(remotePeerId, localStream);
                 currentCall = call;
                 call.on('stream', (remoteStream) => {
@@ -523,7 +468,6 @@
             }
         });
 
-        // Show My ID button
         getIdBtn.addEventListener('click', () => {
             if (peer && peer.id) {
                 const tempInput = document.createElement('input');
@@ -538,22 +482,17 @@
             }
         });
 
-        // Disconnect button
         disconnectBtn.addEventListener('click', disconnect);
 
-        // Switch to Next User button
         switchBtn.addEventListener('click', () => {
             disconnect();
             findAndConnectToRandomUser();
         });
 
-        // Toggle chat visibility on mobile
         chatToggleButton.addEventListener('click', () => {
             chatSection.classList.toggle('hidden');
         });
 
-        // --- Firebase Configuration and Initialization ---
-        // IMPORTANT: For a live server, you must provide your own Firebase configuration here.
         const LIVE_FIREBASE_CONFIG = {
             apiKey: "AIzaSyB14fE2dWtoH3uknS8DqKrA2nLS1Upd7-Y",
             authDomain: "gatheringdude-wesbite.firebaseapp.com",
@@ -564,19 +503,15 @@
             measurementId: "G-F3RHGWB6ZZ"
         };
         
-        // This function chooses the correct configuration based on the environment.
         const getFirebaseConfig = () => {
             if (typeof __firebase_config !== 'undefined') {
-                return JSON.parse(__firebase_config); // Canvas environment
+                return JSON.parse(__firebase_config);
             } else {
-                // Live server, use the hardcoded config from your screenshot.
                 return LIVE_FIREBASE_CONFIG;
             }
         };
 
-        // Initialize Firebase and set up auth state listener on window load
         window.onload = async () => {
-            // Check for secure context and show an error if not found
             if (!window.isSecureContext) {
                 console.error("This page is not running in a secure context (HTTPS). Camera and microphone access is blocked.");
                 document.getElementById('permission-overlay').innerHTML = `
@@ -591,9 +526,8 @@
                     </div>
                 `;
                 document.getElementById('permission-overlay').classList.remove('hidden');
-                return; // Stop initialization since media will not work
+                return;
             }
-
 
             const firebaseConfig = getFirebaseConfig();
             
@@ -603,7 +537,6 @@
                 auth = getAuth(app);
 
                 try {
-                    // Try to sign in using the custom token if available (Canvas), otherwise sign in anonymously.
                     const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
                     if (initialAuthToken) {
                         await signInWithCustomToken(auth, initialAuthToken);
@@ -611,12 +544,10 @@
                         await signInAnonymously(auth);
                     }
                     
-                    // After successful sign-in, set up the auth state listener and start the app
                     onAuthStateChanged(auth, (user) => {
                         if (user) {
                             userId = user.uid;
                             console.log("User signed in with ID:", userId);
-                            // Now that auth is ready, show the start button
                             overlayText.textContent = "You're all set!";
                             overlaySubtext.textContent = "Please click Start to begin the video chat.";
                             startPermissionBtn.classList.remove('hidden');
@@ -635,14 +566,12 @@
                     document.getElementById('permission-overlay').classList.remove('hidden');
                 }
 
-                // Set up a cleanup function for when the user closes the window
                 window.addEventListener('beforeunload', async () => {
                     if (userDocRef) {
                         await deleteDoc(userDocRef);
                     }
                 });
             } else {
-                // This block will execute if you haven't filled in your Firebase config.
                 console.error("Firebase config is not available or is a placeholder. Please ensure the app is configured correctly.");
                 document.getElementById('permission-overlay').innerHTML = `
                     <p class="text-lg font-semibold">Firebase Configuration Error</p>
